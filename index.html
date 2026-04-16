@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Letter</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+}
+
+/* Envelope */
+.envelope {
+  position: relative;
+  width: 220px;
+  height: 140px;
+  background: #f4c542;
+  border-radius: 5px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  perspective: 1000px;
+}
+
+/* Flap */
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #e0b030;
+  clip-path: polygon(0 0, 50% 50%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+}
+
+/* Letter */
+.letter {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  background: white;
+  top: 5%;
+  left: 5%;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  transform: translateY(40px) scale(0.9);
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+
+/* Open state */
+.envelope.open .flap {
+  transform: rotateX(-180deg);
+}
+
+.envelope.open .letter {
+  transform: translateY(-60px) scale(1);
+  opacity: 1;
+}
+
+h3 {
+  margin-top: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <div class="envelope" id="env">
+    <div class="flap"></div>
+    <div class="letter">
+      <p>You are one in a million ❤️<br>Happy Birthday Piddi </p>
+    </div>
+  </div>
+  <h3>Swipe up or tap</h3>
+</div>
+
+<script>
+const env = document.getElementById("env");
+
+// Tap support
+env.addEventListener("click", () => {
+  env.classList.toggle("open");
+});
+
+// Swipe support
+let startY = 0;
+
+env.addEventListener("touchstart", (e) => {
+  startY = e.touches[0].clientY;
+});
+
+env.addEventListener("touchend", (e) => {
+  let endY = e.changedTouches[0].clientY;
+
+  // Swipe up detect
+  if (startY - endY > 50) {
+    env.classList.add("open");
+  }
+
+  // Swipe down (close)
+  if (endY - startY > 50) {
+    env.classList.remove("open");
+  }
+});
+</script>
+
+</body>
+</html>
